@@ -4,3 +4,8 @@ data/
 .vscode/
 *.iml
 .DS_Store
+target/
+.idea/
+*.iml
+.vscode/
+*.log
