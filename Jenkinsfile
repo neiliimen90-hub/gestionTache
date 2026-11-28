@@ -1,6 +1,9 @@
 pipeline {
   agent any
 
+     options {
+    disableConcurrentBuilds()
+  }
   environment {
     IMAGE     = 'neiliimen/gestiontache'
     TAG       = "${env.BUILD_NUMBER}"
