@@ -2,8 +2,10 @@ pipeline {
   agent any
 
   environment {
-    IMAGE = 'neiliimen/gestiontache'
-    TAG   = "${env.BUILD_NUMBER}"
+    IMAGE     = 'neiliimen/gestiontache'
+    TAG       = "${env.BUILD_NUMBER}"
+    JAVA_HOME = '/opt/java/jdk-17'
+    MVN       = '/usr/local/src/maven/bin/mvn'
   }
 
   stages {
@@ -12,9 +14,11 @@ pipeline {
     }
 
     stage('Build & Tests') {
-      steps { sh 'mvn -B clean verify' }
+      steps { sh '$MVN -B clean verify' }
       post {
-        always { junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml' }
+        always {
+          junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+        }
       }
     }
 
