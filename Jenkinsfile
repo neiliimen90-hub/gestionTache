@@ -25,14 +25,6 @@ pipeline {
     stage('Docker Build') {
       steps { sh 'docker build -t $IMAGE:$TAG -t $IMAGE:latest .' }
     }
-    stage('Deploy K8s') {
-      steps {
-        sh '''
-          kubectl set image deployment/gestiontache gestiontache=$IMAGE:$TAG
-          kubectl rollout status deployment/gestiontache --timeout=300s
-        '''
-      }
-    }
 
     stage('Push Docker Hub') {
       steps {
@@ -44,6 +36,15 @@ pipeline {
             docker push $IMAGE:latest
           '''
         }
+      }
+    }
+
+    stage('Deploy K8s') {
+      steps {
+        sh '''
+          kubectl set image deployment/gestiontache gestiontache=$IMAGE:$TAG
+          kubectl rollout status deployment/gestiontache --timeout=600s
+        '''
       }
     }
   }
