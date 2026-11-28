@@ -68,3 +68,4 @@ docker run --rm -p 8080:8080 gestion-taches:v1
 ```
 
 Remarque : cette configuration H2 utilise un fichier local. Pour conserver les données dans Docker après suppression du conteneur, il faudra ajouter un volume.
+
