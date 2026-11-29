@@ -101,31 +101,45 @@ pipeline {
             }
         }
 
-        stage('Health Check') {
-            steps {
-                sh '''
-                    echo "Checking Kubernetes pods..."
-                    kubectl get pods
+        
+stage('Health Check') {
+    steps {
+        sh '''
+            echo "Checking Kubernetes pods..."
+            kubectl get pods
 
-                    echo "Checking Kubernetes service..."
-                    kubectl get svc
+            echo "Checking Kubernetes service..."
+            kubectl get svc
 
-                    echo "Checking application health..."
+            echo "Starting port forwarding..."
 
-                    URL=$(minikube service gestiontache-svc --url)
+            kubectl port-forward \
+                service/gestiontache-svc \
+                18080:8080 > /tmp/health-check.log 2>&1 &
 
-                    curl --fail \
-                    --retry 5 \
-                    --retry-delay 5 \
-                    --retry-connrefused \
-                    "$URL/actuator/health"
+            PF_PID=$!
 
-                    echo "Application is healthy!"
-                '''
-            }
-        }
-    }
+            trap 'kill $PF_PID 2>/dev/null || true' EXIT
 
+            echo "Waiting for application..."
+
+            for i in $(seq 1 15); do
+                if curl -fsS http://localhost:18080/actuator/health; then
+                    echo ""
+                    echo "Application is UP!"
+                    exit 0
+                fi
+
+                sleep 5
+            done
+
+            echo "Health Check FAILED!"
+            cat /tmp/health-check.log
+            exit 1
+        '''
+     }
+   }
+ }
     post {
         always {
             echo 'Pipeline execution finished.'
