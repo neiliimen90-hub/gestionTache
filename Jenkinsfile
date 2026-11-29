@@ -73,6 +73,27 @@ pipeline {
     }
   }
 
+stage('Health Check') {
+    steps {
+        sh '''
+            echo "Checking Kubernetes pods..."
+            kubectl get pods
+
+            echo "Checking Kubernetes service..."
+            kubectl get svc
+
+            echo "Checking application health..."
+            URL=$(minikube service gestiontache-svc --url)
+
+            curl --fail --retry 5 \
+            --retry-delay 5 \
+            --retry-connrefused \
+            "$URL/actuator/health"
+        '''
+    }
+}
+
+
   post {
     always { sh 'docker logout || true' }
   }
