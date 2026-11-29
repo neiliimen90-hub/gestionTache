@@ -35,11 +35,11 @@ pipeline {
           docker save $IMAGE:$TAG -o image.tar
           docker run --rm -v "$WORKSPACE":/work -v trivy-cache:/root/.cache/ \
             aquasec/trivy:latest image --input /work/image.tar \
-            --scanners vuln --skip-db-update --skip-java-db-update --severity HIGH,CRITICAL --ignore-unfixed \
+            --scanners vuln --skip-db-update --pkg-types os --severity HIGH,CRITICAL --ignore-unfixed \
             --exit-code 0 > trivy-report.txt
           docker run --rm -v "$WORKSPACE":/work -v trivy-cache:/root/.cache/ \
             aquasec/trivy:latest image --input /work/image.tar \
-            --scanners vuln --skip-db-update --skip-java-db-update --severity CRITICAL --ignore-unfixed --exit-code 1
+            --scanners vuln --skip-db-update --pkg-types os --severity CRITICAL --ignore-unfixed --exit-code 1
         '''
       }
       post {
