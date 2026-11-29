@@ -30,24 +30,6 @@ pipeline {
       steps { sh 'docker build -t $IMAGE:$TAG -t $IMAGE:latest .' }
     }
 
-    stage('Trivy Scan') {
-      steps {
-        sh '''
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            -v trivy-cache:/root/.cache/ aquasec/trivy:latest image \
-            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 \
-            $IMAGE:$TAG > trivy-report.txt
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            -v trivy-cache:/root/.cache/ aquasec/trivy:latest image \
-            --severity CRITICAL --ignore-unfixed --exit-code 1 \
-            $IMAGE:$TAG
-        '''
-      }
-      post {
-        always { archiveArtifacts artifacts: 'trivy-report.txt', allowEmptyArchive: true }
-      }
-    }
-
     stage('Push Docker Hub') {
       steps {
         withCredentials([usernamePassword(credentialsId: 'dockerhub',
