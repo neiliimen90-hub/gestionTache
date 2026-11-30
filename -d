@@ -1,0 +1,7 @@
+{"timestamp":"2026-11-30T09:00:28.844+00:00","status":400,"error":"Bad Request","path":"/api/taches"}--_curl_--
+>   "titre": "Projet Docker233"
+--_curl_--
+>   "description": "Tester "
+--_curl_--
+>   "statut": "A_FAIRE"
+> 
