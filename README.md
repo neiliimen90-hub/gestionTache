@@ -1,6 +1,6 @@
 # gestionTache — Application de gestion des tâches avec chaîne CI/CD DevSecOps
 
-Mini-projet DevSecOps (Licence Informatique DSI, 3ème année, 2026-2027).
+Miiini-projet DevSecOps (Licence Informatique DSI, 3ème année, 2026-2027).
 Application Java / Spring Boot dont la construction, l'analyse de sécurité de l'image, la publication et le déploiement sont automatisés avec Jenkins, Docker et Kubernetes (Minikube).
 
 - Dépôt GitHub : https://github.com/neiliimen90-hub/gestionTache
@@ -161,6 +161,5 @@ gestionTache/
 
 ## 9. Équipe
 
-[À COMPLÉTER : noms des membres]
-Remarque : cette configuration H2 utilise un fichier local. Pour conserver les données dans Docker après suppression du conteneur, il faudra ajouter un volume.
 
+Remarque : cette configuration H2 utilise un fichier local. Pour conserver les données dans Docker après suppression du conteneur, il faudra ajouter un volume.
